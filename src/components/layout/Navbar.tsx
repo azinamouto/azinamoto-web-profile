@@ -1,200 +1,79 @@
-import React, { useState, useEffect } from 'react';
-import { useLocation, useNavigate } from 'react-router-dom';
+import { useEffect, useRef, useState } from 'react';
+import { Link, useLocation } from 'react-router-dom';
+import { ArrowUpRight, Moon, Sun, Menu, X } from 'lucide-react';
 import { useTheme } from '../../context/ThemeContext';
-import { Search, Sun, Moon, Menu, X, Terminal } from 'lucide-react';
+import logo from '../../../assets/alza-small.webp';
 
-interface NavbarProps {
-  onOpenCommandPalette: () => void;
-  onOpenTerminal: () => void;
-}
+const sections = ['Home', 'Work', 'Achievements', 'About'];
 
-export const Navbar: React.FC<NavbarProps> = ({
-  onOpenCommandPalette,
-  onOpenTerminal
-}) => {
+export function Navbar() {
   const { theme, toggleTheme } = useTheme();
-  const [scrolled, setScrolled] = useState(false);
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
+  const [expanded, setExpanded] = useState(false);
+  const [active, setActive] = useState('home');
+  const menu = useRef<HTMLButtonElement>(null);
+  const links = useRef<HTMLElement>(null);
   const location = useLocation();
-  const navigate = useNavigate();
 
   useEffect(() => {
-    const handleScroll = () => {
-      setScrolled(window.scrollY > 20);
+    if (expanded) links.current?.querySelector('a')?.focus({ preventScroll: true });
+  }, [expanded]);
+
+  useEffect(() => {
+    setExpanded(false);
+    const target = document.getElementById(location.hash.slice(1));
+    if (target) target.scrollIntoView();
+    else window.scrollTo({ top: 0, behavior: location.pathname === '/' ? 'auto' : 'instant' });
+  }, [location]);
+
+  useEffect(() => {
+    if (location.pathname !== '/') {
+      setActive('work');
+      return;
+    }
+    document.title = 'AJ Rienze Josol — Full-Stack Engineer';
+    const anchors = [...sections, 'lab', 'technologies', 'contact'].map(label => document.getElementById(label.toLowerCase()));
+    const update = () => {
+      const current = anchors.filter(el => el && el.getBoundingClientRect().top <= 140).pop();
+      const atEnd = window.innerHeight + window.scrollY >= document.documentElement.scrollHeight - 2;
+      setActive(atEnd ? 'contact' : current?.id ?? 'home');
     };
-    window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
-  }, []);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
+    update();
+    window.addEventListener('scroll', update, { passive: true });
+    return () => window.removeEventListener('scroll', update);
   }, [location.pathname]);
 
-  const handleNavClick = (e: React.MouseEvent<HTMLAnchorElement>, hash: string) => {
-    e.preventDefault();
-    setMobileMenuOpen(false);
-
-    if (location.pathname !== '/') {
-      navigate('/' + hash);
-    } else {
-      const el = document.querySelector(hash);
-      if (el) {
-        el.scrollIntoView({ behavior: 'smooth' });
-      }
-    }
-  };
-
-  const navLinks = [
-    { label: 'Work', href: '#work' },
-    { label: 'About', href: '#about' },
-    { label: 'ALZA', href: '#alza' },
-    { label: 'Lab', href: '#lab' },
-    { label: 'Projects', href: '/projects', isRoute: true },
-    { label: 'Archive', href: '/archive', isRoute: true }
-  ];
-
   return (
-    <header
-      className={`fixed top-0 left-0 right-0 z-40 transition-all duration-300 ${
-        scrolled
-          ? 'py-3 bg-[var(--surface)]/90 backdrop-blur-md border-b border-[var(--border-subtle)] shadow-subtle'
-          : 'py-5 bg-transparent'
-      }`}
-    >
-      <div className="max-w-6xl mx-auto px-6 flex items-center justify-between gap-8">
-        {/* Zone 1: Single text element wordmark */}
-        <a
-          href="/"
-          onClick={(e) => {
-            e.preventDefault();
-            if (location.pathname !== '/') {
-              navigate('/');
-            } else {
-              window.scrollTo({ top: 0, behavior: 'smooth' });
-            }
-          }}
-          className="text-lg font-semibold tracking-tight text-[var(--text-primary)] hover:opacity-80 transition-opacity whitespace-nowrap shrink-0 flex items-center gap-2"
-          aria-label="AJ Rienze Home"
-        >
-          <span className="tracking-wider">AJ</span>
-          <span className="text-[var(--text-muted)] font-light">/</span>
-          <span className="tracking-wider">RIENZE</span>
-        </a>
-
-        {/* Zone 2: Clean single-line text navigation links */}
-        <nav
-          className="hidden md:flex items-center gap-8 text-sm font-medium text-[var(--text-secondary)]"
-          aria-label="Main navigation"
-        >
-          {navLinks.map((link) => (
-            link.isRoute ? (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => {
-                  e.preventDefault();
-                  navigate(link.href);
-                }}
-                className={`transition-colors whitespace-nowrap shrink-0 hover:text-[var(--text-primary)] ${
-                  location.pathname === link.href ? 'text-[var(--text-primary)] font-semibold' : ''
-                }`}
-              >
-                {link.label}
-              </a>
-            ) : (
-              <a
-                key={link.label}
-                href={link.href}
-                onClick={(e) => handleNavClick(e, link.href)}
-                className="transition-colors whitespace-nowrap shrink-0 hover:text-[var(--text-primary)]"
-              >
-                {link.label}
-              </a>
-            )
-          ))}
+    <header className="masthead" onKeyDown={event => {
+      if (event.key === 'Escape' && expanded) {
+        setExpanded(false);
+        menu.current?.focus();
+      }
+    }} onBlur={event => {
+      if (!event.currentTarget.contains(event.relatedTarget)) setExpanded(false);
+    }}>
+      <div className="wrap topbar">
+        <Link className="brand" to="/" aria-label="AJ Rienze home">
+          <span className="mark"><img src={logo} alt="" /></span>
+          AJ Rienze
+        </Link>
+        <nav ref={links} id="navigation" className={expanded ? 'links open' : 'links'} aria-label="Main">
+          {sections.map(label => {
+            const id = label.toLowerCase();
+            return <Link key={id} to={id === 'home' ? '/' : '/#' + id}
+              aria-current={active === id ? 'location' : undefined}>{label}</Link>;
+          })}
         </nav>
-
-        {/* Zone 3: Single primary action / control zone */}
-        <div className="flex items-center gap-2 shrink-0">
-          {/* Command Palette Trigger */}
-          <button
-            onClick={onOpenCommandPalette}
-            className="flex items-center gap-2 px-3 py-1.5 text-xs text-[var(--text-secondary)] hover:text-[var(--text-primary)] bg-[var(--surface-soft)] border border-[var(--border-subtle)] hover:border-[var(--border-strong)] rounded-lg transition-colors cursor-pointer"
-            aria-label="Open Command Palette (Cmd+K)"
-          >
-            <Search className="w-3.5 h-3.5 text-[var(--text-muted)]" />
-            <span className="hidden sm:inline font-mono text-[11px] text-[var(--text-muted)]">⌘K</span>
+        <div className="actions">
+          <button className="icon" onClick={toggleTheme} aria-label={theme === 'light' ? 'Use dark theme' : 'Use light theme'}>
+            {theme === 'light' ? <Moon size={20} /> : <Sun size={20} />}
           </button>
-
-          {/* Low-key Terminal Trigger */}
-          <button
-            onClick={onOpenTerminal}
-            className="p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
-            aria-label="Toggle low-key terminal"
-            title="Terminal Mode"
-          >
-            <Terminal className="w-4 h-4" />
-          </button>
-
-          {/* Theme Toggle */}
-          <button
-            onClick={toggleTheme}
-            className="p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
-            aria-label={`Switch to ${theme === 'light' ? 'dark' : 'light'} mode`}
-            title={`Toggle ${theme === 'light' ? 'dark' : 'light'} mode`}
-          >
-            {theme === 'light' ? (
-              <Moon className="w-4 h-4" />
-            ) : (
-              <Sun className="w-4 h-4" />
-            )}
-          </button>
-
-          {/* Mobile Menu Button */}
-          <button
-            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className="md:hidden p-2 text-[var(--text-secondary)] hover:text-[var(--text-primary)] rounded-lg hover:bg-[var(--surface-soft)] transition-colors cursor-pointer"
-            aria-label={mobileMenuOpen ? 'Close menu' : 'Open menu'}
-            aria-expanded={mobileMenuOpen}
-          >
-            {mobileMenuOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+          <Link to="/#contact" className="pill" aria-current={active === 'contact' ? 'location' : undefined}>Let’s talk <ArrowUpRight size={17} /></Link>
+          <button className="icon menu" aria-label="Menu" aria-controls="navigation" aria-expanded={expanded}
+            ref={menu} onClick={() => setExpanded(!expanded)}>
+            {expanded ? <X /> : <Menu />}
           </button>
         </div>
       </div>
-
-      {/* Mobile Navigation Dropdown */}
-      {mobileMenuOpen && (
-        <div className="md:hidden border-b border-[var(--border-subtle)] bg-[var(--surface)] px-6 py-5 shadow-elevated">
-          <nav className="flex flex-col gap-4 text-base font-medium">
-            {navLinks.map((link) => (
-              link.isRoute ? (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => {
-                    e.preventDefault();
-                    setMobileMenuOpen(false);
-                    navigate(link.href);
-                  }}
-                  className="py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  {link.label}
-                </a>
-              ) : (
-                <a
-                  key={link.label}
-                  href={link.href}
-                  onClick={(e) => handleNavClick(e, link.href)}
-                  className="py-1 text-[var(--text-secondary)] hover:text-[var(--text-primary)]"
-                >
-                  {link.label}
-                </a>
-              )
-            ))}
-          </nav>
-        </div>
-      )}
     </header>
   );
-};
+}
