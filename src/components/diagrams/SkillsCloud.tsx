@@ -1,5 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import * as d3 from 'd3';
+import { useReducedMotion } from 'motion/react';
+import { useTheme } from '../../context/ThemeContext';
 import { EngineeringDomain } from '../../types/portfolio';
 import { ALL_PROJECTS } from '../../data/projects';
 import { InsetSurface, SoftSurface } from '../ui/Surfaces';
@@ -181,6 +183,8 @@ const DOMAINS: (EngineeringDomain | 'All')[] = [
 ];
 
 export const SkillsCloud: React.FC = () => {
+  const reduced = useReducedMotion();
+  const { theme } = useTheme();
   const svgRef = useRef<SVGSVGElement>(null);
   const containerRef = useRef<HTMLDivElement>(null);
   const simulationRef = useRef<d3.Simulation<SkillNode, undefined> | null>(null);
@@ -256,7 +260,7 @@ export const SkillsCloud: React.FC = () => {
       }
     };
 
-    const isDarkMode = document.documentElement.classList.contains('dark');
+    const isDarkMode = theme === 'dark';
 
     // Create D3 Simulation
     const simulation = d3.forceSimulation<SkillNode>(nodes)
@@ -386,7 +390,7 @@ export const SkillsCloud: React.FC = () => {
           d3.select(event.currentTarget as SVGGElement)
             .select('circle')
             .transition()
-            .duration(150)
+            .duration(reduced ? 0 : 150)
             .attr('transform', 'scale(1.06)');
         }
       })
@@ -396,7 +400,7 @@ export const SkillsCloud: React.FC = () => {
           d3.select(event.currentTarget as SVGGElement)
             .select('circle')
             .transition()
-            .duration(150)
+            .duration(reduced ? 0 : 150)
             .attr('transform', 'scale(1)');
         }
       })
@@ -406,7 +410,7 @@ export const SkillsCloud: React.FC = () => {
       });
 
     // Tick update loop
-    simulation.on('tick', () => {
+    const draw = () => {
       node.attr('transform', d => {
         // Clamp to svg boundaries
         const cx = Math.max(d.r + 5, Math.min(width - d.r - 5, d.x || width / 2));
@@ -415,12 +419,17 @@ export const SkillsCloud: React.FC = () => {
         d.y = cy;
         return `translate(${cx}, ${cy})`;
       });
-    });
+    };
+    simulation.on('tick', draw);
+    if (reduced) {
+      simulation.stop().tick(160);
+      draw();
+    }
 
     return () => {
       simulation.stop();
     };
-  }, [activeDomain, selectedSkill]);
+  }, [activeDomain, selectedSkill, reduced, theme]);
 
   const handleResetPhysics = () => {
     if (simulationRef.current) {
@@ -457,7 +466,7 @@ export const SkillsCloud: React.FC = () => {
         </div>
 
         {/* Physics Controls */}
-        <div className="flex items-center gap-3">
+        <div className={reduced ? 'hidden' : 'flex items-center gap-3'}>
           <span className="hidden sm:inline-flex items-center gap-1 text-[11px] font-mono text-[var(--text-muted)]">
             <Move className="w-3.5 h-3.5" />
             <span>Interactive Drag & Gravity</span>
