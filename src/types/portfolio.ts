@@ -36,6 +36,7 @@ export interface ProjectArchitecture {
 }
 
 export interface PortfolioProject {
+  preview?: { src: string; alt: string; width: number; height: number };
   id: string;
   slug: string;
   name: string;
