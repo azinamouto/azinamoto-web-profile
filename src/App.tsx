@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 import { ThemeProvider } from './context/ThemeContext';
 import { Navbar } from './components/layout/Navbar';
@@ -15,15 +15,24 @@ export default function App() {
   const [isCommandPaletteOpen, setIsCommandPaletteOpen] = useState(false);
   const [isTerminalOpen, setIsTerminalOpen] = useState(false);
 
+  useEffect(() => {
+    const shortcut = (event: KeyboardEvent) => {
+      if ((event.metaKey || event.ctrlKey) && event.key.toLowerCase() === 'k') {
+        event.preventDefault();
+        setIsTerminalOpen(false);
+        setIsCommandPaletteOpen(open => !open);
+      }
+    };
+    window.addEventListener('keydown', shortcut);
+    return () => window.removeEventListener('keydown', shortcut);
+  }, []);
+
   return (
     <ThemeProvider>
       <BrowserRouter>
         <div className="min-h-screen flex flex-col bg-[var(--bg-main)] text-[var(--text-primary)] antialiased transition-colors duration-200">
           {/* Top Bar Navigation */}
-          <Navbar
-            onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
-            onOpenTerminal={() => setIsTerminalOpen(true)}
-          />
+          <Navbar />
 
           {/* Main Content Viewport */}
           <div className="flex-1">
@@ -37,7 +46,10 @@ export default function App() {
           </div>
 
           {/* Minimalist Signature Footer */}
-          <Footer />
+          <Footer
+            onOpenCommandPalette={() => setIsCommandPaletteOpen(true)}
+            onOpenTerminal={() => setIsTerminalOpen(true)}
+          />
 
           {/* Interactive Command Palette (Cmd+K / Ctrl+K) */}
           <CommandPalette
