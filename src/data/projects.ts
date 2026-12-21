@@ -1,12 +1,16 @@
 import { PortfolioProject } from '../types/portfolio';
+import tagad from '../../assets/GAD-SDD.webp';
+import portal from '../../assets/intraOffice01.webp';
+import talgov from '../../assets/TALGOV.webp';
 
 export const ALL_PROJECTS: PortfolioProject[] = [
   {
     id: 'tagad',
+    preview: { src: tagad, width: 1912, height: 943, alt: 'TAGAD dashboard for Gender and Development programs and budgets' },
     slug: 'tagad',
     name: 'TAGAD',
     category: 'Government Technology / Analytics',
-    summary: 'Gender and Development reporting and analytics for structured local-government workflows.',
+    summary: 'A transparency portal where residents can see how Talibon spends its Gender and Development budget across 25 barangays.',
     description: 'A comprehensive reporting and data intelligence system built to streamline local government Gender and Development (GAD) compliance, activity planning, fund allocation tracking, and demographic outcome evaluation.',
     role: 'Full-stack and System Engineering',
     technologies: ['React', 'TypeScript', 'Express', 'Prisma', 'PostgreSQL', 'Supabase'],
@@ -48,10 +52,11 @@ export const ALL_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'one-talibon',
+    preview: { src: portal, width: 1500, height: 645, alt: 'One Talibon employee portal with Talibon Municipal Hall in the background' },
     slug: 'one-talibon',
     name: 'One Talibon Intra-Office Workspace',
     category: 'Government Workspace / Frontend Engineering',
-    summary: 'A role-aware internal workspace designed around accessible government workflows.',
+    summary: 'A shared workspace for Talibon’s municipal staff to route documents, assign tasks and follow updates across departments.',
     description: 'An internal digital workspace providing municipal personnel with unified access to inter-departmental memoranda, task delegation, announcement boards, and workflow status indicators.',
     role: 'Frontend Developer and Contributor',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'Vite', 'REST APIs'],
@@ -61,8 +66,8 @@ export const ALL_PROJECTS: PortfolioProject[] = [
       'Integrated documented backend contracts for asynchronous document routing and updates',
       'Designed resilient client-side state handling to prevent state loss during interrupted network sessions'
     ],
-    status: 'in-development',
-    statusLabel: 'Development & Integration Work',
+    status: 'released',
+    statusLabel: 'Launched',
     featured: true,
     visibility: 'public',
     year: '2025',
@@ -83,7 +88,6 @@ export const ALL_PROJECTS: PortfolioProject[] = [
       ]
     },
     limitations: [
-      'Integrated through documented backend contracts; production deployment remains subject to institutional network testing',
       'Mobile touch-optimized layout is in active refactoring'
     ]
   },
@@ -318,10 +322,11 @@ export const ALL_PROJECTS: PortfolioProject[] = [
   },
   {
     id: 'talgov',
+    preview: { src: talgov, width: 1918, height: 954, alt: 'Preview of Talibon’s municipal website with news and service links' },
     slug: 'talgov',
     name: 'TALGov',
     category: 'Government Technology',
-    summary: 'A government-oriented software initiative involving operational workflows and application planning.',
+    summary: 'Talibon’s municipal website brings local news, public documents and service information together for residents.',
     description: 'A high-level architectural initiative planning modular municipal services, public document requests, and digital queue coordination for local government units.',
     role: 'Technical Architect',
     technologies: ['Software Architecture', 'System Specs', 'Data Modeling', 'UML / Flowcharts'],
@@ -331,14 +336,14 @@ export const ALL_PROJECTS: PortfolioProject[] = [
       'Drafted database schema requirements for audit trail tracking across municipal departments',
       'Outlined security baseline requirements for handling constituent identification data'
     ],
-    status: 'concept',
-    statusLabel: 'Planning & Architecture Initiative',
-    featured: false,
+    status: 'in-development',
+    statusLabel: 'Upcoming launch',
+    featured: true,
     visibility: 'public',
     year: '2025',
     problem: 'Fragmented municipal agency software purchases result in incompatible data silos and duplicate constituent records.',
     approach: 'Drafting an interoperable architectural blueprint establishing shared identity protocols and common schema primitives.',
-    limitations: ['Currently in architectural planning and stakeholder consultation phase']
+    limitations: ['The public site and its content management system are being prepared for launch.']
   },
   {
     id: 'gay-m-off',
