@@ -27,6 +27,18 @@ A personal space for software engineering, thoughtful design, and the systems be
 
 </div>
 
+## 00. Documentation — ドキュメント
+
+Detailed documentation lives in the `docs/` directory:
+
+- [API Reference](docs/api.md) — routes, data shapes, headers
+- [Deployment Guide](docs/deployment.md) — Vercel build and deploy steps
+- [Contributing Guidelines](docs/contributing.md) — how to contribute
+- [Architecture Overview](docs/architecture.md) — stack and design principles
+- [Project Structure](docs/structure.md) — directory layout
+- [Usage Guide](docs/usage.md) — development scripts and commands
+- [Changelog](CHANGELOG.md) — release history
+
 ---
 
 ## 01. Overview — 概要
