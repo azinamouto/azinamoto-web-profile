@@ -1,24 +1,21 @@
-import React from 'react';
 import { HeroSection } from '../sections/HeroSection';
-import { StrengthsSection } from '../sections/StrengthsSection';
 import { FeaturedWorkSection } from '../sections/FeaturedWorkSection';
-import { AlzaSection } from '../sections/AlzaSection';
+import { AchievementsSection } from '../sections/AchievementsSection';
 import { AboutSection } from '../sections/AboutSection';
 import { EngineeringLabSection } from '../sections/EngineeringLabSection';
 import { TechMatrixSection } from '../sections/TechMatrixSection';
 import { ContactSection } from '../sections/ContactSection';
 
-export const HomePage: React.FC = () => {
+export function HomePage() {
   return (
-    <main className="w-full">
+    <main>
       <HeroSection />
-      <StrengthsSection />
       <FeaturedWorkSection />
-      <AlzaSection />
+      <AchievementsSection />
       <AboutSection />
       <EngineeringLabSection />
       <TechMatrixSection />
       <ContactSection />
     </main>
   );
-};
+}
