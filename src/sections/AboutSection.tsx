@@ -1,107 +1,34 @@
-import React from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { PROFILE } from '../data/profile';
-import { GraduationCap, MapPin, Briefcase, BookOpen } from 'lucide-react';
+import { Reveal } from '../components/ui/Reveal';
+import portrait from '../../assets/me.jpg';
+import logo from '../../assets/ALZA.png';
+import logoSmall from '../../assets/alza-small.webp';
 
-export const AboutSection: React.FC = () => {
+export function AboutSection() {
   return (
-    <section id="about" className="py-24 border-t border-[var(--border-subtle)]">
-      <div className="max-w-6xl mx-auto px-6">
-        {/* Section Header */}
-        <div className="max-w-2xl mb-16">
-          <span className="font-mono text-xs uppercase tracking-widest text-[var(--accent-strong)] block mb-3">
-            Background
-          </span>
-          <h2 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)]">
-            A little about me.
-          </h2>
+    <section className="wrap section" id="about">
+      <Reveal className="split bio">
+        <h2>About me<span className="period">.</span></h2>
+        <img src={portrait} alt={PROFILE.fullName} width="640" height="605" loading="lazy" />
+        <div>
+          <p className="statement">I’m AJ, a full-stack engineer from <strong>Talibon, Bohol.</strong> I like figuring out how information moves between people, from the first form they fill in to the report they need at the end.</p>
+          <p className="copy">I’m in my third year studying Information Systems at {PROFILE.institution} My work spans interface design, APIs, relational databases and security testing.</p>
         </div>
-
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 items-start">
-          {/* Main Narrative Column */}
-          <div className="lg:col-span-8 space-y-6">
-            <p className="text-xl sm:text-2xl font-normal text-[var(--text-primary)] leading-relaxed text-balance">
-              I'm AJ Rienze, a full-stack developer and BS Information Systems student from Bohol, Philippines.
-            </p>
-
-            <p className="text-base sm:text-lg text-[var(--text-secondary)] leading-relaxed">
-              I enjoy building software that combines thoughtful interfaces, reliable architecture, and practical problem-solving. My interests extend beyond application development into security tools, database systems, algorithms, and engineering experiments.
-            </p>
-
-            <div className="p-6 rounded-2xl bg-[var(--surface-soft)] border border-[var(--border-subtle)] space-y-2">
-              <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] block">
-                Engineering Philosophy
-              </span>
-              <p className="text-base italic text-[var(--text-primary)] leading-relaxed">
-                "{PROFILE.philosophy}"
-              </p>
-            </div>
-          </div>
-
-          {/* Supporting Credentials / Context Column */}
-          <div className="lg:col-span-4 space-y-4">
-            <div className="p-6 rounded-2xl bg-[var(--surface)] border border-[var(--border-subtle)] shadow-subtle space-y-5">
-              <span className="text-xs font-mono uppercase tracking-wider text-[var(--text-muted)] block">
-                Institutional Context
-              </span>
-
-              {/* Company */}
-              <div className="flex items-start gap-3">
-                <Briefcase className="w-4 h-4 text-[var(--accent-strong)] shrink-0 mt-0.5" />
-                <div className="text-xs space-y-0.5">
-                  <div className="font-semibold text-[var(--text-primary)]">
-                    {PROFILE.title}
-                  </div>
-                  <div className="text-[var(--text-secondary)]">
-                    {PROFILE.company}
-                  </div>
-                </div>
-              </div>
-
-              {/* Education */}
-              <div className="flex items-start gap-3">
-                <GraduationCap className="w-4 h-4 text-[var(--accent-strong)] shrink-0 mt-0.5" />
-                <div className="text-xs space-y-0.5">
-                  <div className="font-semibold text-[var(--text-primary)]">
-                    {PROFILE.education}
-                  </div>
-                  <div className="text-[var(--text-secondary)]">
-                    {PROFILE.institution}
-                  </div>
-                  <div className="text-[var(--text-muted)] font-mono text-[11px]">
-                    {PROFILE.academicLevel}
-                  </div>
-                </div>
-              </div>
-
-              {/* Location */}
-              <div className="flex items-start gap-3">
-                <MapPin className="w-4 h-4 text-[var(--accent-strong)] shrink-0 mt-0.5" />
-                <div className="text-xs space-y-0.5">
-                  <div className="font-semibold text-[var(--text-primary)]">
-                    Location
-                  </div>
-                  <div className="text-[var(--text-secondary)]">
-                    {PROFILE.location}
-                  </div>
-                </div>
-              </div>
-
-              {/* Focus Topics */}
-              <div className="pt-3 border-t border-[var(--border-subtle)] flex items-start gap-3">
-                <BookOpen className="w-4 h-4 text-[var(--accent-strong)] shrink-0 mt-0.5" />
-                <div className="text-xs space-y-0.5">
-                  <div className="font-semibold text-[var(--text-primary)]">
-                    Current Inquiries
-                  </div>
-                  <div className="text-[var(--text-muted)] font-mono text-[11px] leading-relaxed">
-                    Systems Architecture · SAST Scanners · Synthetic Data Generation · Local Government Tech
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
+      </Reveal>
+      <Reveal className="split company">
+        <img src={logo} srcSet={logoSmall + ' 620w, ' + logo + ' 1672w'}
+          sizes="(max-width: 720px) 89vw, (max-width: 1600px) 32vw, 490px"
+          width="1672" height="941" loading="lazy" alt="ALZA" />
+        <div id="alza">
+          <p className="eyebrow">Founder &amp; CTO</p>
+          <h3>{PROFILE.company}</h3>
+          <p className="copy">I lead technical planning and software architecture at ALZA. We work with local offices to move reporting, document routing and public services online.</p>
+          <a className="pill mt-6" href="https://alza-official.vercel.app/" target="_blank" rel="noopener noreferrer">
+            Have a talk with my team <ArrowUpRight size={18} aria-hidden="true" />
+          </a>
         </div>
-      </div>
+      </Reveal>
     </section>
   );
-};
+}
