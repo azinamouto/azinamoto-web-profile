@@ -28,8 +28,13 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   const [query, setQuery] = useState('');
   const [selectedIndex, setSelectedIndex] = useState(0);
   const inputRef = useRef<HTMLInputElement>(null);
+  const selectedItem = useRef<HTMLDivElement>(null);
   const navigate = useNavigate();
   const { theme, toggleTheme } = useTheme();
+
+  useEffect(() => {
+    selectedItem.current?.scrollIntoView({ block: 'nearest', behavior: 'instant' });
+  }, [selectedIndex, query]);
 
   // Reset query & focus when opening
   useEffect(() => {
@@ -40,17 +45,9 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     }
   }, [isOpen]);
 
-  // Global Ctrl+K / Cmd+K listener
   useEffect(() => {
     const handleKeyDown = (e: KeyboardEvent) => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') {
-        e.preventDefault();
-        if (isOpen) {
-          onClose();
-        } else {
-          // Trigger open via external prop or parent state
-        }
-      } else if (e.key === 'Escape' && isOpen) {
+      if (e.key === 'Escape' && isOpen) {
         e.preventDefault();
         onClose();
       }
@@ -60,6 +57,17 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
   }, [isOpen, onClose]);
 
   const commands: CommandItem[] = [
+    {
+      id: 'nav-achievements',
+      title: 'Achievements',
+      subtitle: 'DICT showcase and One Talibon launch',
+      icon: <Compass size={16} />,
+      category: 'Navigation',
+      action: () => {
+        onClose();
+        navigate('/#achievements');
+      }
+    },
     {
       id: 'nav-work',
       title: 'Navigate to Selected Work',
@@ -122,8 +130,8 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
     },
     {
       id: 'nav-skills-cloud',
-      title: 'Open D3 Skills Cloud',
-      subtitle: 'Interactive physics bubble chart',
+      title: 'Explore technologies',
+      subtitle: 'Stack, skills cloud and project map',
       icon: <Compass className="w-4 h-4 text-[var(--accent)]" />,
       category: 'Navigation',
       action: () => {
@@ -294,6 +302,7 @@ export const CommandPalette: React.FC<CommandPaletteProps> = ({
               return (
                 <div
                   key={item.id}
+                  ref={isSelected ? selectedItem : undefined}
                   onClick={() => item.action()}
                   onMouseEnter={() => setSelectedIndex(index)}
                   className={`flex items-center justify-between px-3 py-2.5 rounded-xl cursor-pointer text-sm transition-colors ${
